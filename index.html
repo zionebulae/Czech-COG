@@ -1,10 +1,11 @@
+
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#7656ad">
+<meta name="robots" content="noindex, nofollow">
 <title>체코어 1~5주차 종합시험</title>
 <style>
 :root{--bg:#f7f5fb;--card:#fff;--ink:#292437;--muted:#777187;--purple:#7656ad;--pale:#eee8fa;--line:#e8e2f0;--green:#23845d;--red:#bd4d5b;--shadow:0 12px 34px rgba(54,35,85,.08)}
@@ -20,8 +21,8 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 .meaning{background:#f8f6fb;border:1px solid #eee8f5;border-radius:14px;padding:13px 15px;margin:14px 0}.meaning small{display:block;color:var(--muted);font-weight:750;margin-bottom:4px}
 .choices{display:grid;gap:9px}.choice{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);padding:12px 14px;border-radius:13px;background:#fff;cursor:pointer}.choice:hover{border-color:#bca8dc;background:#fcfaff}.choice input{margin-top:5px;accent-color:var(--purple)}.choice.selected{border-color:var(--purple);background:#f8f4ff}
 textarea{width:100%;min-height:100px;resize:vertical;border:1px solid #dcd4e8;border-radius:13px;padding:13px;background:#fff;color:var(--ink);outline:none}textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7656ad1a}
-.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:750}.primary{background:var(--purple);color:#fff}.secondary{background:#f0edf5;color:#514662}.success{background:#e4f4ec;color:#176d49}.danger{background:#fbe9ec;color:#a63d4b}.btn:disabled{opacity:.42;cursor:not-allowed}
-.answerbox{background:#f6f2fc;border:1px solid #e5daf4;border-radius:15px;padding:16px;margin-top:16px}.answer{font-weight:800;color:#533879;font-size:1.06rem;overflow-wrap:anywhere}.explain{font-size:.92rem;margin:8px 0 0}.grade{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.grade button{padding:11px;border-radius:11px;border:0;font-weight:800}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:750}.primary{background:var(--purple);color:#fff}.secondary{background:#f0edf5;color:#514662}.danger{background:#fbe9ec;color:#a63d4b}.btn:disabled{opacity:.42;cursor:not-allowed}
+.answerbox{background:#f6f2fc;border:1px solid #e5daf4;border-radius:15px;padding:16px;margin-top:16px}.answer{font-weight:800;color:#533879;font-size:1.06rem;overflow-wrap:anywhere}.explain{font-size:.92rem;margin:8px 0 0}
 .side h3{margin:0 0 12px}.score{font-size:2rem;font-weight:850;color:#503875}.section-list{display:grid;gap:10px;margin-top:16px}.section-line{font-size:.84rem}.section-line .row{margin-bottom:4px}.mini-track{height:6px;background:#eeeaf3;border-radius:99px;overflow:hidden}.mini-fill{height:100%;background:#a68acb}
 .numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}.num{border:0;border-radius:8px;padding:8px 2px;background:#f0edf5;color:#655a75;font-size:.78rem;font-weight:750}.num.current{outline:2px solid var(--purple);background:#eee6fa;color:#513575}.num.correct{background:#dff2e8;color:#176d49}.num.wrong{background:#fae5e8;color:#a63d4b}
 .note{font-size:.82rem;color:var(--muted);margin-top:12px}.footer{text-align:center;color:#898195;font-size:.78rem;margin-top:24px}
@@ -52,23 +53,23 @@ textarea{width:100%;min-height:100px;resize:vertical;border:1px solid #dcd4e8;bo
   <div id="revealArea"></div>
   <div class="actions">
     <button class="btn secondary" id="prevBtn">← 이전</button>
-    <button class="btn primary" id="revealBtn">정답 공개 및 해설 보기</button>
     <button class="btn secondary" id="nextBtn">다음 →</button>
+    <button class="btn primary" id="submitBtn" hidden>전체 답안 제출 및 채점</button>
   </div>
-  <p class="note" id="statusNote">답안을 선택하거나 입력한 뒤 정답을 공개해 주세요. 정답 공개 전에는 모범 답안이 표시되지 않습니다.</p>
+  <p class="note" id="statusNote">1번부터 50번까지 답안을 모두 작성한 뒤 마지막 문제에서 전체 답안 제출 및 채점을 눌러 주세요.</p>
   <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 15px">
-  <div class="row"><strong>문제 바로 이동</strong><span class="muted">색상으로 채점 상태 확인</span></div>
+  <div class="row"><strong>문제 바로 이동</strong><span class="muted">전체 제출 후 정오답 표시</span></div>
   <div class="numbers" id="numbers"></div>
 </main>
 <aside class="card side">
-  <div class="row"><strong>나의 시험 현황</strong><span class="pill" id="gradedCount">0 / 50 채점</span></div>
+  <div class="row"><strong>나의 시험 현황</strong><span class="pill" id="gradedCount">미제출</span></div>
   <div class="score"><span id="totalScore">0</span><span style="font-size:1rem;color:#81758f"> / 100점</span></div>
   <div class="progress-track"><div class="progress-fill" id="gradedProgress"></div></div>
   <h3 style="font-size:.95rem">영역별 점수</h3>
   <div class="section-list" id="sections"></div>
   <div style="border-top:1px solid var(--line);margin:18px 0 14px;padding-top:14px">
     <strong>시험 마무리</strong>
-    <p class="muted" id="finishText">50문제의 채점을 모두 마치면 최종 점수를 확인할 수 있습니다.</p>
+    <p class="muted" id="finishText">50문제를 모두 푼 뒤 마지막 문제에서 한 번에 제출하고 자동 채점할 수 있습니다.</p>
     <button class="btn danger" id="resetBtn" style="width:100%">시험 전체 초기화</button>
   </div>
 </aside>
@@ -129,35 +130,127 @@ const questions = [
 {n:50,s:5,t:"번역",p:"‘천국에 가고 싶은 사람은 유월절을 지켜야 합니다.’를 체코어로 쓰세요.",a:"Ten, kdo chce jít do nebe, musí dodržovat Paschu.",e:"Ten, kdo chce jít do nebe는 천국에 가고 싶은 사람, musí dodržovat Paschu는 유월절을 지켜야 한다는 뜻입니다."}
 ];
 const names=["핵심 문장 이해","조동사 인칭 변화","배운 단어 응용","격변화·문법·문장 배열","번역·대화·암송"];
-let index=0, answers=Array(50).fill(""), revealed=Array(50).fill(false), scores=Array(50).fill(null);
+let index=0, answers=Array(50).fill(""), submitted=false, scores=Array(50).fill(null);
 const $=id=>document.getElementById(id);
 function normalize(v){return v.trim().replace(/\s+/g," ").replace(/[.!?]+$/,"").toLocaleLowerCase();}
 function render(){
- const q=questions[index], shown=revealed[index];
- $("partLabel").textContent=`${q.s}부 · ${names[q.s-1]}`;$("qCount").textContent=`문제 ${q.n} / 50`;$("qTitle").textContent=`문제 ${q.n}`;$("typeLabel").textContent=q.t;$("prompt").textContent=q.p;$("progress").style.width=`${q.n*2}%`;
- $("meaningBox").hidden=!q.m;$("meaning").textContent=q.m||"";
+ const q=questions[index];
+ $("partLabel").textContent=`${q.s}부 · ${names[q.s-1]}`;
+ $("qCount").textContent=`문제 ${q.n} / 50`;
+ $("qTitle").textContent=`문제 ${q.n}`;
+ $("typeLabel").textContent=q.t;
+ $("prompt").textContent=q.p;
+ $("progress").style.width=`${q.n*2}%`;
+ $("meaningBox").hidden=!q.m;
+ $("meaning").textContent=q.m||"";
  const response=$("response");response.innerHTML="";
- if(q.o){const group=document.createElement("div");group.className="choices";q.o.forEach((opt,i)=>{const label=document.createElement("label");label.className="choice"+(answers[index]===opt?" selected":"");const radio=document.createElement("input");radio.type="radio";radio.name="answer";radio.value=opt;radio.checked=answers[index]===opt;radio.disabled=shown;radio.addEventListener("change",()=>{answers[index]=opt;render()});const span=document.createElement("span");span.textContent=opt;label.append(radio,span);group.append(label)});response.append(group)}
- else if(q.t==="OX 퀴즈"){const group=document.createElement("div");group.className="choices";["O","X"].forEach(opt=>{const label=document.createElement("label");label.className="choice"+(answers[index]===opt?" selected":"");const radio=document.createElement("input");radio.type="radio";radio.name="answer";radio.value=opt;radio.checked=answers[index]===opt;radio.disabled=shown;radio.addEventListener("change",()=>{answers[index]=opt;render()});const span=document.createElement("span");span.textContent=opt==="O"?"O (맞습니다)":"X (틀립니다)";label.append(radio,span);group.append(label)});response.append(group)}
- else {const ta=document.createElement("textarea");ta.placeholder="체코어 답안을 입력해 주세요.";ta.value=answers[index];ta.disabled=shown;ta.setAttribute("aria-label","체코어 답안 입력");ta.addEventListener("input",e=>answers[index]=e.target.value);response.append(ta)}
- $("revealBtn").hidden=shown;$("revealBtn").disabled=!answers[index].trim();$("prevBtn").disabled=index===0;$("nextBtn").disabled=index===49;
- $("statusNote").textContent=shown?"모범 답안을 확인하셨습니다. 답안을 비교한 뒤 정답 또는 오답으로 직접 채점해 주세요.":"답안을 선택하거나 입력한 뒤 정답을 공개해 주세요. 정답 공개 전에는 모범 답안이 표시되지 않습니다.";
+ if(q.o){
+  const group=document.createElement("div");group.className="choices";
+  q.o.forEach(opt=>{
+   const label=document.createElement("label");
+   label.className="choice"+(answers[index]===opt?" selected":"");
+   const radio=document.createElement("input");
+   radio.type="radio";radio.name="answer";radio.value=opt;
+   radio.checked=answers[index]===opt;radio.disabled=submitted;
+   radio.addEventListener("change",()=>{answers[index]=opt;render()});
+   const span=document.createElement("span");span.textContent=opt;
+   label.append(radio,span);group.append(label);
+  });
+  response.append(group);
+ }
+ else if(q.t==="OX 퀴즈"){
+  const group=document.createElement("div");group.className="choices";
+  ["O","X"].forEach(opt=>{
+   const label=document.createElement("label");
+   label.className="choice"+(answers[index]===opt?" selected":"");
+   const radio=document.createElement("input");
+   radio.type="radio";radio.name="answer";radio.value=opt;
+   radio.checked=answers[index]===opt;radio.disabled=submitted;
+   radio.addEventListener("change",()=>{answers[index]=opt;render()});
+   const span=document.createElement("span");
+   span.textContent=opt==="O"?"O (맞습니다)":"X (틀립니다)";
+   label.append(radio,span);group.append(label);
+  });
+  response.append(group);
+ }
+ else {
+  const ta=document.createElement("textarea");
+  ta.placeholder="체코어 답안을 입력해 주세요.";
+  ta.value=answers[index];ta.disabled=submitted;
+  ta.setAttribute("aria-label","체코어 답안 입력");
+  ta.addEventListener("input",e=>{answers[index]=e.target.value;updateSubmitButton()});
+  response.append(ta);
+ }
+ $("prevBtn").disabled=index===0;
+ $("nextBtn").hidden=index===49;
+ $("nextBtn").disabled=index===49;
+ $("submitBtn").hidden=index!==49||submitted;
+ $("statusNote").textContent=submitted?
+  (scores[index]?"정답입니다!":"오답입니다. 모범 답안을 확인해 보세요."):
+  index===49?
+  `답안 ${answers.filter(v=>v.trim()).length}/50개 작성 완료. 모든 답안을 작성한 뒤 전체 채점 버튼을 눌러 주세요.`:
+  "답안을 선택하거나 입력하고 다음 문제로 이동하세요. 마지막 문제에서 전체 답안을 한 번에 채점할 수 있습니다.";
  const area=$("revealArea");area.innerHTML="";
- if(shown){const box=document.createElement("div");box.className="answerbox";const title=document.createElement("strong");title.textContent="모범 정답";const answer=document.createElement("div");answer.className="answer";answer.textContent=q.a;const explainTitle=document.createElement("strong");explainTitle.textContent="해설";explainTitle.style.display="block";explainTitle.style.marginTop="12px";const explain=document.createElement("p");explain.className="explain";explain.textContent=q.e;const grade=document.createElement("div");grade.className="grade";const yes=document.createElement("button");yes.className="success";yes.textContent="정답 +2점";const no=document.createElement("button");no.className="danger";no.textContent="오답 0점";yes.addEventListener("click",()=>{scores[index]=true;render()});no.addEventListener("click",()=>{scores[index]=false;render()});yes.style.outline=scores[index]===true?"2px solid #23845d":"none";no.style.outline=scores[index]===false?"2px solid #bd4d5b":"none";grade.append(yes,no);box.append(title,answer,explainTitle,explain,grade);if(scores[index]!==null){const result=document.createElement("p");result.style.fontWeight="800";result.style.color=scores[index]?"#23845d":"#bd4d5b";result.textContent=scores[index]?"정답으로 채점되었습니다. +2점":"오답으로 채점되었습니다. 0점";box.append(result)}area.append(box)}
- renderDashboard();
+ if(submitted){
+  const box=document.createElement("div");box.className="answerbox";
+  const verdict=document.createElement("strong");
+  verdict.style.color=scores[index]?"#176d49":"#a63d4b";
+  verdict.textContent=scores[index]?"정답 ✓ (+2점)":"오답 ✕ (0점)";
+  const title=document.createElement("div");
+  title.textContent="모범 정답";title.style.marginTop="10px";title.style.fontWeight="800";
+  const answer=document.createElement("div");answer.className="answer";answer.textContent=q.a;
+  const explainTitle=document.createElement("strong");
+  explainTitle.textContent="해설";explainTitle.style.display="block";explainTitle.style.marginTop="12px";
+  const explain=document.createElement("p");explain.className="explain";explain.textContent=q.e;
+  box.append(verdict,title,answer,explainTitle,explain);area.append(box);
+ }
+ updateSubmitButton();renderDashboard();
+}
+function updateSubmitButton(){
+ const btn=$("submitBtn");if(!btn||submitted)return;
+ const answered=answers.filter(v=>v.trim()).length;
+ btn.disabled=answered!==50;
+ btn.title=answered===50?"50문제 답안이 모두 작성되었습니다.":`아직 ${50-answered}문제가 비어 있습니다.`;
+}
+function submitAll(){
+ if(submitted)return;
+ const missing=answers.filter(v=>!v.trim()).length;
+ if(missing){
+  alert(`아직 답하지 않은 문제가 ${missing}개 있습니다. 모든 문제에 답한 뒤 제출해 주세요.`);
+  return;
+ }
+ scores=questions.map((q,i)=>normalize(answers[i])===normalize(q.a));
+ submitted=true;render();
 }
 function renderDashboard(){
- const graded=scores.filter(v=>v!==null).length,total=scores.reduce((sum,v)=>sum+(v===true?2:0),0);
- $("gradedCount").textContent=`${graded} / 50 채점`;$("totalScore").textContent=total;$("gradedProgress").style.width=`${graded*2}%`;
- $("finishText").textContent=graded===50?`최종 점수 ${total}점 / 100점 · ${total>=90?"훌륭합니다!":total>=70?"잘하셨습니다!":"다시 복습해 보세요!"}`:`아직 ${50-graded}문제의 채점이 남았습니다.`;
- $("sections").innerHTML=names.map((name,i)=>{const pts=scores.reduce((sum,v,j)=>sum+(questions[j].s===i+1&&v===true?2:0),0);const count=scores.reduce((sum,v,j)=>sum+(questions[j].s===i+1&&v!==null?1:0),0);return `<div class="section-line"><div class="row"><span>${i+1}부. ${name}</span><b>${pts}/20점</b></div><div class="mini-track"><div class="mini-fill" style="width:${pts/20*100}%"></div></div><div class="muted">${count}/10문제 채점</div></div>`}).join("");
- $("numbers").innerHTML=questions.map((q,i)=>`<button class="num ${i===index?"current":""} ${scores[i]===true?"correct":scores[i]===false?"wrong":""}" data-i="${i}" aria-label="${i+1}번 문제로 이동">${i+1}</button>`).join("");
- document.querySelectorAll(".num").forEach(b=>b.addEventListener("click",()=>{index=Number(b.dataset.i);render()}));
+ const graded=submitted?50:0;
+ const total=submitted?scores.reduce((sum,v)=>sum+(v===true?2:0),0):0;
+ $("gradedCount").textContent=submitted?"50 / 50 채점 완료":"미제출";
+ $("totalScore").textContent=total;
+ $("gradedProgress").style.width=`${graded*2}%`;
+ $("finishText").textContent=submitted?
+  `최종 점수 ${total}점 / 100점 · ${total>=90?"훌륭합니다!":total>=70?"잘하셨습니다!":"다시 복습해 보세요!"}`:
+  "50문제를 모두 제출하면 자동으로 정오답과 점수가 표시됩니다.";
+ $("sections").innerHTML=names.map((name,i)=>{
+  const pts=scores.reduce((sum,v,j)=>sum+(submitted&&questions[j].s===i+1&&v===true?2:0),0);
+  const count=submitted?10:0;
+  return `<div class="section-line"><div class="row"><span>${i+1}부. ${name}</span><b>${pts}/20점</b></div><div class="mini-track"><div class="mini-fill" style="width:${pts/20*100}%"></div></div><div class="muted">${count}/10문제 채점</div></div>`;
+ }).join("");
+ $("numbers").innerHTML=questions.map((q,i)=>
+  `<button class="num ${i===index?"current":""} ${submitted?(scores[i]?"correct":"wrong"):""}" data-i="${i}" aria-label="${i+1}번 문제로 이동">${i+1}</button>`
+ ).join("");
+ document.querySelectorAll(".num").forEach(b=>
+  b.addEventListener("click",()=>{index=Number(b.dataset.i);render()})
+ );
 }
 $("prevBtn").addEventListener("click",()=>{if(index>0){index--;render()}});
 $("nextBtn").addEventListener("click",()=>{if(index<49){index++;render()}});
-$("revealBtn").addEventListener("click",()=>{if(answers[index].trim()){revealed[index]=true;render()}});
-$("resetBtn").addEventListener("click",()=>{if(confirm("입력한 답안, 정답 공개 상태와 채점 결과를 모두 초기화할까요?")){index=0;answers=Array(50).fill("");revealed=Array(50).fill(false);scores=Array(50).fill(null);render()}});
+$("submitBtn").addEventListener("click",submitAll);
+$("resetBtn").addEventListener("click",()=>{
+ if(confirm("입력한 답안과 채점 결과를 모두 초기화할까요?")){
+  index=0;answers=Array(50).fill("");submitted=false;scores=Array(50).fill(null);render();
+ }
+});
 render();
 </script>
 </body>
