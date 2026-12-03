@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7656ad">
+<title>체코어 1~5주차 종합시험</title>
+<style>
+:root{--bg:#f7f5fb;--card:#fff;--ink:#292437;--muted:#777187;--purple:#7656ad;--pale:#eee8fa;--line:#e8e2f0;--green:#23845d;--red:#bd4d5b;--shadow:0 12px 34px rgba(54,35,85,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.6}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.wrap{width:min(940px,calc(100% - 28px));margin:28px auto 60px}
+.hero{background:linear-gradient(135deg,#eee7fb,#f8f3ff 60%,#e8e0f7);border:1px solid #e5daf7;border-radius:26px;padding:28px;box-shadow:var(--shadow)}
+.eyebrow{font-size:.76rem;letter-spacing:.12em;font-weight:800;color:#74579d}.hero h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.2;margin:8px 0;color:#382751}.hero p{margin:8px 0 0;color:#685a7c}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.stat{background:#ffffffc9;border-radius:15px;padding:12px 15px}.stat b{display:block;font-size:1.5rem;color:#49336b}.stat span{font-size:.8rem;color:#786c87}
+.layout{display:grid;grid-template-columns:1fr 280px;gap:18px;margin-top:18px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.progress-head,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.progress-track{height:8px;background:#eeeaf3;border-radius:99px;overflow:hidden;margin:10px 0 20px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#9b7bd0,#7656ad);transition:width .2s}
+.pill{display:inline-flex;align-items:center;background:var(--pale);color:#65468e;padding:5px 10px;border-radius:99px;font-size:.78rem;font-weight:750}.muted{color:var(--muted);font-size:.88rem}.qtitle{font-size:1.12rem;font-weight:800;margin:20px 0 12px}.prompt{font-size:1.15rem;font-weight:650;white-space:pre-line;margin:12px 0 16px;overflow-wrap:anywhere}
+.meaning{background:#f8f6fb;border:1px solid #eee8f5;border-radius:14px;padding:13px 15px;margin:14px 0}.meaning small{display:block;color:var(--muted);font-weight:750;margin-bottom:4px}
+.choices{display:grid;gap:9px}.choice{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);padding:12px 14px;border-radius:13px;background:#fff;cursor:pointer}.choice:hover{border-color:#bca8dc;background:#fcfaff}.choice input{margin-top:5px;accent-color:var(--purple)}.choice.selected{border-color:var(--purple);background:#f8f4ff}
+textarea{width:100%;min-height:100px;resize:vertical;border:1px solid #dcd4e8;border-radius:13px;padding:13px;background:#fff;color:var(--ink);outline:none}textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7656ad1a}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:750}.primary{background:var(--purple);color:#fff}.secondary{background:#f0edf5;color:#514662}.success{background:#e4f4ec;color:#176d49}.danger{background:#fbe9ec;color:#a63d4b}.btn:disabled{opacity:.42;cursor:not-allowed}
+.answerbox{background:#f6f2fc;border:1px solid #e5daf4;border-radius:15px;padding:16px;margin-top:16px}.answer{font-weight:800;color:#533879;font-size:1.06rem;overflow-wrap:anywhere}.explain{font-size:.92rem;margin:8px 0 0}.grade{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.grade button{padding:11px;border-radius:11px;border:0;font-weight:800}
+.side h3{margin:0 0 12px}.score{font-size:2rem;font-weight:850;color:#503875}.section-list{display:grid;gap:10px;margin-top:16px}.section-line{font-size:.84rem}.section-line .row{margin-bottom:4px}.mini-track{height:6px;background:#eeeaf3;border-radius:99px;overflow:hidden}.mini-fill{height:100%;background:#a68acb}
+.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}.num{border:0;border-radius:8px;padding:8px 2px;background:#f0edf5;color:#655a75;font-size:.78rem;font-weight:750}.num.current{outline:2px solid var(--purple);background:#eee6fa;color:#513575}.num.correct{background:#dff2e8;color:#176d49}.num.wrong{background:#fae5e8;color:#a63d4b}
+.note{font-size:.82rem;color:var(--muted);margin-top:12px}.footer{text-align:center;color:#898195;font-size:.78rem;margin-top:24px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{order:-1}.side .section-list{grid-template-columns:1fr 1fr}.card{padding:17px}.hero{padding:22px}.numbers{grid-template-columns:repeat(10,1fr)}}
+@media(max-width:420px){.numbers{grid-template-columns:repeat(5,1fr)}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">CZECH LANGUAGE · WEEK 01—05</div>
+  <h1>체코어 1~5주차 종합시험</h1>
+  <p>핵심 단어와 문장을 복습하고, 조동사의 인칭 변화까지 확인해 보세요.</p>
+  <div class="stats">
+    <div class="stat"><b>50문제</b><span>전체 문항</span></div>
+    <div class="stat"><b>100점</b><span>총점</span></div>
+    <div class="stat"><b>2점</b><span>문제당 배점</span></div>
+  </div>
+</header>
+<div class="layout">
+<main class="card">
+  <div class="progress-head"><span class="pill" id="partLabel">1부 · 핵심 문장 이해</span><span class="muted" id="qCount">문제 1 / 50</span></div>
+  <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+  <div class="row"><span class="qtitle" id="qTitle">문제 1</span><span class="pill" id="typeLabel">객관식</span></div>
+  <div class="prompt" id="prompt"></div>
+  <div class="meaning" id="meaningBox" hidden><small>한국어 뜻 / 작성 안내</small><div id="meaning"></div></div>
+  <div id="response"></div>
+  <div id="revealArea"></div>
+  <div class="actions">
+    <button class="btn secondary" id="prevBtn">← 이전</button>
+    <button class="btn primary" id="revealBtn">정답 공개 및 해설 보기</button>
+    <button class="btn secondary" id="nextBtn">다음 →</button>
+  </div>
+  <p class="note" id="statusNote">답안을 선택하거나 입력한 뒤 정답을 공개해 주세요. 정답 공개 전에는 모범 답안이 표시되지 않습니다.</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 15px">
+  <div class="row"><strong>문제 바로 이동</strong><span class="muted">색상으로 채점 상태 확인</span></div>
+  <div class="numbers" id="numbers"></div>
+</main>
+<aside class="card side">
+  <div class="row"><strong>나의 시험 현황</strong><span class="pill" id="gradedCount">0 / 50 채점</span></div>
+  <div class="score"><span id="totalScore">0</span><span style="font-size:1rem;color:#81758f"> / 100점</span></div>
+  <div class="progress-track"><div class="progress-fill" id="gradedProgress"></div></div>
+  <h3 style="font-size:.95rem">영역별 점수</h3>
+  <div class="section-list" id="sections"></div>
+  <div style="border-top:1px solid var(--line);margin:18px 0 14px;padding-top:14px">
+    <strong>시험 마무리</strong>
+    <p class="muted" id="finishText">50문제의 채점을 모두 마치면 최종 점수를 확인할 수 있습니다.</p>
+    <button class="btn danger" id="resetBtn" style="width:100%">시험 전체 초기화</button>
+  </div>
+</aside>
+</div>
+<div class="footer">체코어 암기 프로젝트 · 1~5주차 종합시험</div>
+</div>
+<script>
+const questions = [
+{n:1,s:1,t:"객관식",p:"‘우리는 반드시 유월절을 지켜야 합니다.’에 맞는 문장은?",o:["① My musíme dodržovat Paschu.","② My můžeme dodržovat Paschu.","③ My chceme dodržovat Paschu."],a:"① My musíme dodržovat Paschu.",e:"musíme는 muset(해야 하다)의 1인칭 복수형입니다. 반드시 해야 한다는 의무를 나타냅니다."},
+{n:2,s:1,t:"빈칸 채우기",p:"Chcete _____ do nebe?",m:"천국에 가고 싶으십니까?",a:"jít",e:"jít는 가다라는 뜻의 동사 원형입니다. chtít 뒤에는 동사 원형이 옵니다."},
+{n:3,s:1,t:"OX 퀴즈",p:"‘Podle Bible’는 ‘성경에 따르면’이라는 뜻입니다.",a:"O",e:"Podle는 ~에 따르면, Bible은 성경이라는 뜻입니다."},
+{n:4,s:1,t:"객관식",p:"‘영생’에 해당하는 표현은?",o:["① nová smlouva","② věčný život","③ Ježíšovo tělo"],a:"② věčný život",e:"věčný는 영원한, život은 생명 또는 삶이라는 뜻입니다."},
+{n:5,s:1,t:"빈칸 채우기",p:"Jak můžeme _____ věčný život?",m:"우리는 어떻게 영생을 얻을 수 있습니까?",a:"získat",e:"získat은 얻다, 획득하다라는 뜻입니다."},
+{n:6,s:1,t:"객관식",p:"‘새 언약의 유월절을’에 맞는 표현은?",o:["① Paschu nové smlouvy","② Paschy nové smlouvy","③ Pascha novou smlouvu"],a:"① Paschu nové smlouvy",e:"dodržovat의 목적어인 Pascha는 4격 Paschu로 변화합니다."},
+{n:7,s:1,t:"OX 퀴즈",p:"‘jíme chléb’는 ‘우리는 떡을 먹습니다’라는 뜻입니다.",a:"O",e:"jíme는 jíst(먹다)의 1인칭 복수형입니다."},
+{n:8,s:1,t:"객관식",p:"‘유월절을 지키고 함께 천국에 갑시다’에 맞는 문장은?",o:["① Dodržujeme Paschu a jdeme do nebe.","② Dodržujme Paschu a spolu pojďme do nebe.","③ Musíme Paschu a spolu do nebe."],a:"② Dodržujme Paschu a spolu pojďme do nebe.",e:"Dodržujme와 pojďme는 함께 행동하자고 권유하는 명령형입니다."},
+{n:9,s:1,t:"빈칸 채우기",p:"Podle _____ může jít do nebe pouze ten, kdo má věčný život.",m:"성경에 따르면 영생을 가진 사람만이 천국에 갈 수 있습니다.",a:"Bible",e:"Podle 뒤에는 2격이 옵니다. Bible은 이 문장에서 형태가 Bible입니다."},
+{n:10,s:1,t:"객관식",p:"‘천국에 가고 싶은 사람’의 올바른 표현은?",o:["① Ten, kdo chce jít do nebe","② Ten, kdo musí jít do nebe","③ Ten, kdo může jít do nebe"],a:"① Ten, kdo chce jít do nebe",e:"chce는 chtít(원하다)의 3인칭 단수형입니다."},
+{n:11,s:2,t:"객관식",p:"Já _____ dodržovat Paschu.",m:"저는 유월절을 지켜야 합니다.",o:["① musím","② musíme","③ musí"],a:"① musím",e:"Já는 1인칭 단수이므로 muset은 musím으로 변화합니다."},
+{n:12,s:2,t:"객관식",p:"Ty _____ jít do nebe.",m:"너는 천국에 가고 싶어 합니다.",o:["① chce","② chceš","③ chcete"],a:"② chceš",e:"Ty는 2인칭 단수이므로 chtít은 chceš입니다."},
+{n:13,s:2,t:"빈칸 채우기",p:"My _____ získat věčný život.",m:"우리는 영생을 얻을 수 있습니다.",a:"můžeme",e:"moci(할 수 있다)의 1인칭 복수형은 můžeme입니다."},
+{n:14,s:2,t:"객관식",p:"Vy _____ dodržovat Paschu.",m:"여러분은 유월절을 지켜야 합니다.",o:["① musíš","② musíte","③ musí"],a:"② musíte",e:"Vy는 2인칭 복수 또는 존칭이므로 musíte를 사용합니다."},
+{n:15,s:2,t:"빈칸 채우기",p:"On _____ jít do nebe.",m:"그는 천국에 가고 싶어 합니다.",a:"chce",e:"On은 3인칭 단수이므로 chce입니다."},
+{n:16,s:2,t:"객관식",p:"Oni _____ dodržovat Paschu.",m:"그들은 유월절을 지킬 수 있습니다.",o:["① může","② můžeme","③ mohou"],a:"③ mohou",e:"Oni는 3인칭 복수이므로 mohou입니다."},
+{n:17,s:2,t:"빈칸 채우기",p:"My _____ jít do nebe.",m:"우리는 천국에 가고 싶습니다.",a:"chceme",e:"chtít의 1인칭 복수형은 chceme입니다."},
+{n:18,s:2,t:"객관식",p:"Ty _____ získat věčný život.",m:"너는 영생을 얻을 수 있습니다.",o:["① můžeš","② můžete","③ může"],a:"① můžeš",e:"moci의 2인칭 단수형은 můžeš입니다."},
+{n:19,s:2,t:"빈칸 채우기",p:"Ona _____ dodržovat Paschu.",m:"그녀는 유월절을 지켜야 합니다.",a:"musí",e:"Ona는 3인칭 단수이므로 musí입니다."},
+{n:20,s:2,t:"인칭 변환",p:"Chcete jít do nebe?",m:"천국에 가고 싶으십니까? 상대방을 ‘너’로 바꾸어 쓰세요.",a:"Chceš jít do nebe?",e:"Chcete는 존칭 또는 복수형입니다. 너(Ty)로 바꾸면 Chceš가 됩니다."},
+{n:21,s:2,t:"빈칸 채우기",p:"Já _____ získat věčný život.",m:"저는 영생을 얻고 싶습니다.",a:"chci",e:"chtít의 1인칭 단수형은 chci입니다."},
+{n:22,s:2,t:"객관식",p:"Vy _____ jít do nebe.",m:"여러분은 천국에 갈 수 있습니다.",o:["① můžeš","② můžete","③ mohou"],a:"② můžete",e:"Vy에 해당하는 moci의 변화형은 můžete입니다."},
+{n:23,s:2,t:"빈칸 채우기",p:"My _____ dodržovat Paschu.",m:"우리는 유월절을 지켜야 합니다.",a:"musíme",e:"musíme은 muset의 1인칭 복수형입니다."},
+{n:24,s:2,t:"객관식",p:"On _____ získat věčný život.",m:"그는 영생을 얻을 수 있습니다.",o:["① můžu","② může","③ můžeme"],a:"② může",e:"On은 3인칭 단수이므로 může입니다."},
+{n:25,s:2,t:"인칭 변환",p:"My chceme jít do nebe.",m:"우리는 천국에 가고 싶습니다. 주어를 ‘Já’로 바꾸세요.",a:"Já chci jít do nebe.",e:"주어가 My에서 Já로 바뀌므로 chceme도 chci로 바뀝니다."},
+{n:26,s:3,t:"단어 배열",p:"My / získat / chceme / věčný život",m:"우리는 영생을 얻고 싶습니다.",a:"My chceme získat věčný život.",e:"주어 My 다음에 조동사 chceme, 동사 원형 získat, 목적어 věčný život 순서로 배열합니다."},
+{n:27,s:3,t:"객관식",p:"‘우리는 천국에 갈 수 있습니다.’에 맞는 문장은?",o:["① My musíme jít do nebe.","② My můžeme jít do nebe.","③ My chceme jít do nebe."],a:"② My můžeme jít do nebe.",e:"můžeme는 ~할 수 있다는 가능성을 나타냅니다."},
+{n:28,s:3,t:"빈칸 채우기",p:"Chléb Paschy _____ Ježíšovo tělo.",m:"유월절의 떡은 예수님의 살을 의미합니다.",a:"znamená",e:"znamená는 znamenat(의미하다)의 3인칭 단수형입니다."},
+{n:29,s:3,t:"객관식",p:"‘예수님의 피’에 맞는 표현은?",o:["① Ježíšovo krev","② Ježíšova krev","③ Ježíšový krev"],a:"② Ježíšova krev",e:"krev(피)는 여성명사이므로 소유형용사는 Ježíšova를 사용합니다."},
+{n:30,s:3,t:"OX 퀴즈",p:"‘My pijeme víno Paschy.’는 ‘우리는 유월절 포도주를 마십니다’라는 뜻입니다.",a:"O",e:"pijeme는 pít(마시다)의 1인칭 복수형입니다."},
+{n:31,s:3,t:"단어 배열",p:"můžeme / Jak / Paschu / dodržovat / ?",m:"우리는 어떻게 유월절을 지킬 수 있습니까?",a:"Jak můžeme dodržovat Paschu?",e:"의문사 Jak이 문장 앞에 오고, 조동사 můžeme 뒤에 동사 원형 dodržovat가 옵니다."},
+{n:32,s:3,t:"빈칸 채우기",p:"Ten, kdo _____ věčný život, může jít do nebe.",m:"영생을 가진 사람은 천국에 갈 수 있습니다.",a:"má",e:"mít(가지다)의 3인칭 단수형은 má입니다."},
+{n:33,s:3,t:"인칭 변환",p:"My musíme dodržovat Paschu.",m:"우리는 유월절을 지켜야 합니다. 주어를 ‘저는’으로 바꾸세요.",a:"Já musím dodržovat Paschu.",e:"My에 해당하는 musíme을 Já에 해당하는 musím으로 바꿉니다."},
+{n:34,s:3,t:"빈칸 채우기",p:"My _____ chléb Paschy.",m:"우리는 유월절의 떡을 먹습니다.",a:"jíme",e:"jíst(먹다)의 1인칭 복수형은 jíme입니다."},
+{n:35,s:3,t:"단어 배열",p:"spolu / do nebe / Pojďme / .",m:"함께 천국에 갑시다.",a:"Pojďme spolu do nebe.",e:"Pojďme는 함께 가자는 권유형이고, spolu는 함께라는 뜻입니다."},
+{n:36,s:4,t:"객관식",p:"‘유월절을 지키다’의 올바른 표현은?",o:["① dodržovat Pascha","② dodržovat Paschu","③ dodržovat Paschy"],a:"② dodržovat Paschu",e:"dodržovat는 4격 목적어를 취하므로 Pascha가 Paschu로 변합니다."},
+{n:37,s:4,t:"빈칸 채우기",p:"Můžeme získat věčný život _____, _____ dodržujeme Paschu nové smlouvy.",m:"우리는 새 언약의 유월절을 지킴으로써 영생을 얻을 수 있습니다.",a:"tím, že",e:"tím, že는 어떤 행동을 통해서, ~함으로써라는 의미를 나타냅니다."},
+{n:38,s:4,t:"객관식",p:"Chléb Paschy a víno Paschy _____ Ježíšovo tělo a krev.",m:"유월절의 떡과 포도주는 예수님의 살과 피를 의미합니다.",o:["① znamená","② znamenají","③ znamenám"],a:"② znamenají",e:"주어가 떡과 포도주 두 가지이므로 복수형 znamenají를 사용합니다."},
+{n:39,s:4,t:"OX 퀴즈",p:"‘musíme dodržujeme Paschu’는 문법적으로 올바릅니다.",a:"X",e:"조동사 muset 뒤에는 동사 원형이 와야 합니다. 따라서 musíme dodržovat Paschu가 올바릅니다."},
+{n:40,s:4,t:"단어 배열",p:"kdo / Ten, / do nebe, / chce jít / musí dodržovat Paschu.",m:"천국에 가고 싶은 사람은 유월절을 지켜야 합니다.",a:"Ten, kdo chce jít do nebe, musí dodržovat Paschu.",e:"Ten, kdo는 ~하는 사람이라는 뜻입니다. 관계절 뒤에 주절 musí dodržovat Paschu가 이어집니다."},
+{n:41,s:4,t:"객관식",p:"‘유월절을 지킵시다’에 맞는 표현은?",o:["① Dodržujeme Paschu.","② Dodržovat Paschu.","③ Dodržujme Paschu."],a:"③ Dodržujme Paschu.",e:"Dodržujme는 1인칭 복수 명령형으로 함께 지키자는 권유를 나타냅니다."},
+{n:42,s:4,t:"빈칸 채우기",p:"Chléb _____ a víno _____",m:"유월절의 떡과 포도주",a:"Paschy / Paschy",e:"Pascha의 2격은 Paschy입니다. Chléb Paschy와 víno Paschy라고 표현합니다."},
+{n:43,s:4,t:"OX 퀴즈",p:"‘do nebe’에서 nebe는 전치사 do의 지배를 받는 2격입니다.",a:"O",e:"do는 2격을 지배하는 전치사입니다. nebe는 이 문장에서 형태가 동일하게 나타납니다."},
+{n:44,s:4,t:"빈칸 채우기",p:"Dodržujme Paschu a spolu _____ do nebe.",m:"유월절을 지키고 함께 천국에 갑시다.",a:"pojďme",e:"pojďme는 함께 가자는 뜻의 권유형 표현입니다."},
+{n:45,s:4,t:"번역",p:"‘우리는 반드시 유월절을 지켜야 합니다.’를 체코어로 쓰세요.",a:"My musíme dodržovat Paschu.",e:"My는 우리, musíme은 반드시 해야 한다, dodržovat Paschu는 유월절을 지키다라는 뜻입니다."},
+{n:46,s:5,t:"번역",p:"‘우리는 어떻게 영생을 얻을 수 있습니까?’를 체코어로 쓰세요.",a:"Jak můžeme získat věčný život?",e:"Jak은 어떻게, můžeme은 우리는 할 수 있다, získat은 얻다, věčný život은 영생입니다."},
+{n:47,s:5,t:"번역",p:"‘천국에 가고 싶으십니까?’를 체코어로 쓰세요.",a:"Chcete jít do nebe?",e:"Chcete는 원하십니까, jít는 가다, do nebe는 천국으로라는 뜻입니다."},
+{n:48,s:5,t:"빈칸 채우기",p:"Podle Bible může jít do nebe pouze ten, _____ má věčný život.",m:"성경에 따르면 영생을 가진 사람만이 천국에 갈 수 있습니다.",a:"kdo",e:"ten, kdo는 ~하는 사람이라는 뜻으로, 사람을 설명하는 관계 표현입니다."},
+{n:49,s:5,t:"대화 문제",p:"상대방의 질문: Jak můžeme dodržovat Paschu?",m:"질문 뜻: 우리는 어떻게 유월절을 지킬 수 있습니까?\n답변 뜻: 우리는 유월절의 떡과 포도주를 먹고 마심으로써 유월절을 지킬 수 있습니다.",a:"Můžeme dodržovat Paschu tím, že jíme chléb Paschy a pijeme víno Paschy.",e:"tím, že는 ~함으로써라는 뜻입니다. jíme는 먹습니다, pijeme는 마십니다라는 뜻입니다."},
+{n:50,s:5,t:"번역",p:"‘천국에 가고 싶은 사람은 유월절을 지켜야 합니다.’를 체코어로 쓰세요.",a:"Ten, kdo chce jít do nebe, musí dodržovat Paschu.",e:"Ten, kdo chce jít do nebe는 천국에 가고 싶은 사람, musí dodržovat Paschu는 유월절을 지켜야 한다는 뜻입니다."}
+];
+const names=["핵심 문장 이해","조동사 인칭 변화","배운 단어 응용","격변화·문법·문장 배열","번역·대화·암송"];
+let index=0, answers=Array(50).fill(""), revealed=Array(50).fill(false), scores=Array(50).fill(null);
+const $=id=>document.getElementById(id);
+function normalize(v){return v.trim().replace(/\s+/g," ").replace(/[.!?]+$/,"").toLocaleLowerCase();}
+function render(){
+ const q=questions[index], shown=revealed[index];
+ $("partLabel").textContent=`${q.s}부 · ${names[q.s-1]}`;$("qCount").textContent=`문제 ${q.n} / 50`;$("qTitle").textContent=`문제 ${q.n}`;$("typeLabel").textContent=q.t;$("prompt").textContent=q.p;$("progress").style.width=`${q.n*2}%`;
+ $("meaningBox").hidden=!q.m;$("meaning").textContent=q.m||"";
+ const response=$("response");response.innerHTML="";
+ if(q.o){const group=document.createElement("div");group.className="choices";q.o.forEach((opt,i)=>{const label=document.createElement("label");label.className="choice"+(answers[index]===opt?" selected":"");const radio=document.createElement("input");radio.type="radio";radio.name="answer";radio.value=opt;radio.checked=answers[index]===opt;radio.disabled=shown;radio.addEventListener("change",()=>{answers[index]=opt;render()});const span=document.createElement("span");span.textContent=opt;label.append(radio,span);group.append(label)});response.append(group)}
+ else if(q.t==="OX 퀴즈"){const group=document.createElement("div");group.className="choices";["O","X"].forEach(opt=>{const label=document.createElement("label");label.className="choice"+(answers[index]===opt?" selected":"");const radio=document.createElement("input");radio.type="radio";radio.name="answer";radio.value=opt;radio.checked=answers[index]===opt;radio.disabled=shown;radio.addEventListener("change",()=>{answers[index]=opt;render()});const span=document.createElement("span");span.textContent=opt==="O"?"O (맞습니다)":"X (틀립니다)";label.append(radio,span);group.append(label)});response.append(group)}
+ else {const ta=document.createElement("textarea");ta.placeholder="체코어 답안을 입력해 주세요.";ta.value=answers[index];ta.disabled=shown;ta.setAttribute("aria-label","체코어 답안 입력");ta.addEventListener("input",e=>answers[index]=e.target.value);response.append(ta)}
+ $("revealBtn").hidden=shown;$("revealBtn").disabled=!answers[index].trim();$("prevBtn").disabled=index===0;$("nextBtn").disabled=index===49;
+ $("statusNote").textContent=shown?"모범 답안을 확인하셨습니다. 답안을 비교한 뒤 정답 또는 오답으로 직접 채점해 주세요.":"답안을 선택하거나 입력한 뒤 정답을 공개해 주세요. 정답 공개 전에는 모범 답안이 표시되지 않습니다.";
+ const area=$("revealArea");area.innerHTML="";
+ if(shown){const box=document.createElement("div");box.className="answerbox";const title=document.createElement("strong");title.textContent="모범 정답";const answer=document.createElement("div");answer.className="answer";answer.textContent=q.a;const explainTitle=document.createElement("strong");explainTitle.textContent="해설";explainTitle.style.display="block";explainTitle.style.marginTop="12px";const explain=document.createElement("p");explain.className="explain";explain.textContent=q.e;const grade=document.createElement("div");grade.className="grade";const yes=document.createElement("button");yes.className="success";yes.textContent="정답 +2점";const no=document.createElement("button");no.className="danger";no.textContent="오답 0점";yes.addEventListener("click",()=>{scores[index]=true;render()});no.addEventListener("click",()=>{scores[index]=false;render()});yes.style.outline=scores[index]===true?"2px solid #23845d":"none";no.style.outline=scores[index]===false?"2px solid #bd4d5b":"none";grade.append(yes,no);box.append(title,answer,explainTitle,explain,grade);if(scores[index]!==null){const result=document.createElement("p");result.style.fontWeight="800";result.style.color=scores[index]?"#23845d":"#bd4d5b";result.textContent=scores[index]?"정답으로 채점되었습니다. +2점":"오답으로 채점되었습니다. 0점";box.append(result)}area.append(box)}
+ renderDashboard();
+}
+function renderDashboard(){
+ const graded=scores.filter(v=>v!==null).length,total=scores.reduce((sum,v)=>sum+(v===true?2:0),0);
+ $("gradedCount").textContent=`${graded} / 50 채점`;$("totalScore").textContent=total;$("gradedProgress").style.width=`${graded*2}%`;
+ $("finishText").textContent=graded===50?`최종 점수 ${total}점 / 100점 · ${total>=90?"훌륭합니다!":total>=70?"잘하셨습니다!":"다시 복습해 보세요!"}`:`아직 ${50-graded}문제의 채점이 남았습니다.`;
+ $("sections").innerHTML=names.map((name,i)=>{const pts=scores.reduce((sum,v,j)=>sum+(questions[j].s===i+1&&v===true?2:0),0);const count=scores.reduce((sum,v,j)=>sum+(questions[j].s===i+1&&v!==null?1:0),0);return `<div class="section-line"><div class="row"><span>${i+1}부. ${name}</span><b>${pts}/20점</b></div><div class="mini-track"><div class="mini-fill" style="width:${pts/20*100}%"></div></div><div class="muted">${count}/10문제 채점</div></div>`}).join("");
+ $("numbers").innerHTML=questions.map((q,i)=>`<button class="num ${i===index?"current":""} ${scores[i]===true?"correct":scores[i]===false?"wrong":""}" data-i="${i}" aria-label="${i+1}번 문제로 이동">${i+1}</button>`).join("");
+ document.querySelectorAll(".num").forEach(b=>b.addEventListener("click",()=>{index=Number(b.dataset.i);render()}));
+}
+$("prevBtn").addEventListener("click",()=>{if(index>0){index--;render()}});
+$("nextBtn").addEventListener("click",()=>{if(index<49){index++;render()}});
+$("revealBtn").addEventListener("click",()=>{if(answers[index].trim()){revealed[index]=true;render()}});
+$("resetBtn").addEventListener("click",()=>{if(confirm("입력한 답안, 정답 공개 상태와 채점 결과를 모두 초기화할까요?")){index=0;answers=Array(50).fill("");revealed=Array(50).fill(false);scores=Array(50).fill(null);render()}});
+render();
+</script>
+</body>
+</html>
