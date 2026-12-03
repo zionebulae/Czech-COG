@@ -1,2 +1,2 @@
-# Czech-CO
+# Czech-COG
 Czech Language Exam for Church of God
